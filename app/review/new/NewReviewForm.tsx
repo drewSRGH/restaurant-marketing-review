@@ -71,7 +71,7 @@ export function NewReviewForm() {
     }
 
     if (form.brand_id.startsWith("local-")) {
-      setError("Connect Supabase and run the seed SQL before creating reviews.");
+      setError("The app is showing fallback brand names, not real Supabase brands. Check Netlify env vars for NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, then redeploy.");
       return;
     }
 

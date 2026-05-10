@@ -10,7 +10,11 @@ export async function loadBrandsClient(): Promise<Brand[]> {
 
     if (response.ok) {
       const payload = await response.json();
-      if (Array.isArray(payload.brands) && payload.brands.length > 0) {
+      if (
+        Array.isArray(payload.brands) &&
+        payload.brands.length > 0 &&
+        payload.brands.every((brand: Brand) => !brand.id.startsWith("local-"))
+      ) {
         return payload.brands;
       }
     }
