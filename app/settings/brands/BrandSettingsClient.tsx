@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Loader2, Save } from "lucide-react";
+import { loadBrandsClient } from "@/lib/loadBrandsClient";
 import type { Brand } from "@/lib/types";
 
 type Drafts = Record<string, Pick<Brand, "brand_voice" | "do_say" | "dont_say" | "visual_style">>;
@@ -13,10 +14,8 @@ export function BrandSettingsClient() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    fetch("/api/brands")
-      .then((response) => response.json())
-      .then((payload) => {
-        const loadedBrands = payload.brands ?? [];
+    loadBrandsClient()
+      .then((loadedBrands) => {
         setBrands(loadedBrands);
         setDrafts(
           Object.fromEntries(

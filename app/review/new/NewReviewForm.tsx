@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, UploadCloud } from "lucide-react";
+import { loadBrandsClient } from "@/lib/loadBrandsClient";
 import { creativeBucket, getSupabaseBrowserClient } from "@/lib/supabaseBrowser";
 import { postTypes, type Brand } from "@/lib/types";
 
@@ -36,10 +37,8 @@ export function NewReviewForm() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/api/brands")
-      .then((response) => response.json())
-      .then((payload) => {
-        const loadedBrands = payload.brands ?? [];
+    loadBrandsClient()
+      .then((loadedBrands) => {
         setBrands(loadedBrands);
         setForm((current) => ({ ...current, brand_id: loadedBrands[0]?.id ?? "" }));
       })
